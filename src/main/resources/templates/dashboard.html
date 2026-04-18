@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Student Management System</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="shell">
+    <aside class="sidebar">
+        <a class="brand" th:href="@{/}">Student MS</a>
+        <nav class="nav">
+            <a class="nav-link active" th:href="@{/}">Dashboard</a>
+            <a class="nav-link" th:href="@{/students}">Students</a>
+            <a class="nav-link" th:href="@{/students/new}">Add Student</a>
+        </nav>
+    </aside>
+
+    <main class="content">
+        <section class="hero">
+            <div>
+                <p class="eyebrow">Academic Operations</p>
+                <h1>Student Management Dashboard</h1>
+                <p class="hero-copy">Track student records, capture marks, and generate clean performance reports from one place.</p>
+            </div>
+            <a class="button primary" th:href="@{/students/new}">Create Student</a>
+        </section>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <span>Total Students</span>
+                <strong th:text="${stats.totalStudents}">0</strong>
+            </article>
+            <article class="stat-card">
+                <span>Marks Entries</span>
+                <strong th:text="${stats.totalMarksEntries}">0</strong>
+            </article>
+            <article class="stat-card">
+                <span>Overall Average</span>
+                <strong th:text="${stats.overallAveragePercentage + '%'}">0%</strong>
+            </article>
+        </section>
+
+        <section class="panel">
+            <div class="panel-header">
+                <div>
+                    <p class="eyebrow">Performance</p>
+                    <h2>Top Performers</h2>
+                </div>
+                <a class="button secondary" th:href="@{/students}">Manage Students</a>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Registration</th>
+                        <th>Department</th>
+                        <th>Average</th>
+                        <th>Grade</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:if="${#lists.isEmpty(topPerformers)}">
+                        <td colspan="5">No performance data available yet.</td>
+                    </tr>
+                    <tr th:each="row : ${topPerformers}">
+                        <td><a th:href="@{|/students/${row.studentId}|}" th:text="${row.studentName}">Student Name</a></td>
+                        <td th:text="${row.registrationNumber}">REG001</td>
+                        <td th:text="${row.department}">Department</td>
+                        <td th:text="${row.averagePercentage + '%'}">0%</td>
+                        <td><span class="badge" th:text="${row.grade}">A</span></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+</body>
+</html>
+

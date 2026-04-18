@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle + ' | Student Management System'}">Student Form</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="page narrow">
+    <header class="page-header">
+        <div>
+            <p class="eyebrow">Student Details</p>
+            <h1 th:text="${pageTitle}">Add Student</h1>
+        </div>
+        <a class="button secondary" th:href="@{/students}">Back</a>
+    </header>
+
+    <div th:if="${errorMessage}" class="alert error" th:text="${errorMessage}"></div>
+
+    <section class="panel">
+        <form class="form-grid" method="post" th:action="${formAction}" th:object="${studentForm}">
+            <label>
+                Registration Number
+                <input type="text" th:field="*{registrationNumber}">
+                <small class="field-error" th:if="${#fields.hasErrors('registrationNumber')}" th:errors="*{registrationNumber}"></small>
+            </label>
+            <label>
+                First Name
+                <input type="text" th:field="*{firstName}">
+                <small class="field-error" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></small>
+            </label>
+            <label>
+                Last Name
+                <input type="text" th:field="*{lastName}">
+                <small class="field-error" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></small>
+            </label>
+            <label>
+                Email
+                <input type="email" th:field="*{email}">
+                <small class="field-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></small>
+            </label>
+            <label>
+                Phone Number
+                <input type="text" th:field="*{phoneNumber}">
+                <small class="field-error" th:if="${#fields.hasErrors('phoneNumber')}" th:errors="*{phoneNumber}"></small>
+            </label>
+            <label>
+                Date of Birth
+                <input type="date" th:field="*{dateOfBirth}">
+                <small class="field-error" th:if="${#fields.hasErrors('dateOfBirth')}" th:errors="*{dateOfBirth}"></small>
+            </label>
+            <label>
+                Department
+                <input type="text" th:field="*{department}">
+                <small class="field-error" th:if="${#fields.hasErrors('department')}" th:errors="*{department}"></small>
+            </label>
+            <label>
+                Semester
+                <input type="number" min="1" max="12" th:field="*{semester}">
+                <small class="field-error" th:if="${#fields.hasErrors('semester')}" th:errors="*{semester}"></small>
+            </label>
+            <label class="full-width">
+                Address
+                <textarea rows="4" th:field="*{address}"></textarea>
+                <small class="field-error" th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></small>
+            </label>
+            <div class="full-width actions">
+                <button class="button primary" type="submit">Save Student</button>
+            </div>
+        </form>
+    </section>
+</div>
+</body>
+</html>
+

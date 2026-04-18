@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error | Student Management System</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="page narrow">
+    <section class="panel">
+        <p class="eyebrow">Something Needs Attention</p>
+        <h1>Request could not be completed</h1>
+        <p class="subtle" th:text="${message}">An error occurred.</p>
+        <div class="actions">
+            <a class="button secondary" th:href="@{/}">Dashboard</a>
+            <a class="button primary" th:href="@{/students}">Students</a>
+        </div>
+    </section>
+</div>
+</body>
+</html>

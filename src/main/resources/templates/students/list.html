@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students | Student Management System</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="page">
+    <header class="page-header">
+        <div>
+            <p class="eyebrow">Student Directory</p>
+            <h1>Manage Students</h1>
+        </div>
+        <div class="actions">
+            <a class="button secondary" th:href="@{/}">Dashboard</a>
+            <a class="button primary" th:href="@{/students/new}">Add Student</a>
+        </div>
+    </header>
+
+    <div th:if="${successMessage}" class="alert success" th:text="${successMessage}"></div>
+
+    <section class="panel">
+        <form class="search-bar" method="get" th:action="@{/students}">
+            <input type="text" name="query" placeholder="Search by name, registration, or email" th:value="${query}">
+            <button class="button secondary" type="submit">Search</button>
+        </form>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Registration</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Semester</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${#lists.isEmpty(students)}">
+                    <td colspan="6">No students found.</td>
+                </tr>
+                <tr th:each="student : ${students}">
+                    <td th:text="${student.registrationNumber}">REG001</td>
+                    <td th:text="${student.fullName}">Student Name</td>
+                    <td th:text="${student.email}">student@example.com</td>
+                    <td th:text="${student.department}">Department</td>
+                    <td th:text="${student.semester}">1</td>
+                    <td class="inline-actions">
+                        <a class="text-link" th:href="@{|/students/${student.id}|}">View</a>
+                        <a class="text-link" th:href="@{|/students/${student.id}/edit|}">Edit</a>
+                        <form method="post" th:action="@{|/students/${student.id}/delete|}" onsubmit="return confirm('Delete this student?');">
+                            <button class="text-link danger" type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+</body>
+</html>
+

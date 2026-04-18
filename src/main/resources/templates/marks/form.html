@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle + ' | Student Management System'}">Marks Form</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="page narrow">
+    <header class="page-header">
+        <div>
+            <p class="eyebrow" th:text="${student.registrationNumber}">REG001</p>
+            <h1 th:text="${pageTitle}">Add Marks</h1>
+            <p class="subtle" th:text="${student.fullName}">Student Name</p>
+        </div>
+        <a class="button secondary" th:href="@{|/students/${student.id}|}">Back</a>
+    </header>
+
+    <div th:if="${errorMessage}" class="alert error" th:text="${errorMessage}"></div>
+
+    <section class="panel">
+        <form class="form-grid" method="post" th:action="${formAction}" th:object="${markForm}">
+            <label>
+                Subject Name
+                <input type="text" th:field="*{subjectName}">
+                <small class="field-error" th:if="${#fields.hasErrors('subjectName')}" th:errors="*{subjectName}"></small>
+            </label>
+            <label>
+                Assessment Name
+                <input type="text" th:field="*{assessmentName}">
+                <small class="field-error" th:if="${#fields.hasErrors('assessmentName')}" th:errors="*{assessmentName}"></small>
+            </label>
+            <label>
+                Marks Obtained
+                <input type="number" step="0.01" min="0" th:field="*{marksObtained}">
+                <small class="field-error" th:if="${#fields.hasErrors('marksObtained')}" th:errors="*{marksObtained}"></small>
+            </label>
+            <label>
+                Maximum Marks
+                <input type="number" step="0.01" min="1" th:field="*{maxMarks}">
+                <small class="field-error" th:if="${#fields.hasErrors('maxMarks')}" th:errors="*{maxMarks}"></small>
+            </label>
+            <label>
+                Exam Date
+                <input type="date" th:field="*{examDate}">
+                <small class="field-error" th:if="${#fields.hasErrors('examDate')}" th:errors="*{examDate}"></small>
+            </label>
+            <div class="full-width actions">
+                <button class="button primary" type="submit">Save Marks</button>
+            </div>
+        </form>
+    </section>
+</div>
+</body>
+</html>
+

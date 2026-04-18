@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${student.fullName + ' | Student Management System'}">Student Detail</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="page">
+    <header class="page-header">
+        <div>
+            <p class="eyebrow" th:text="${student.registrationNumber}">REG001</p>
+            <h1 th:text="${student.fullName}">Student Name</h1>
+            <p class="subtle" th:text="${student.department + ' • Semester ' + student.semester}">Department</p>
+        </div>
+        <div class="actions">
+            <a class="button secondary" th:href="@{/students}">Back</a>
+            <a class="button secondary" th:href="@{|/students/${student.id}/edit|}">Edit Student</a>
+            <a class="button primary" th:href="@{|/students/${student.id}/marks/new|}">Add Marks</a>
+        </div>
+    </header>
+
+    <div th:if="${successMessage}" class="alert success" th:text="${successMessage}"></div>
+
+    <section class="stats-grid">
+        <article class="stat-card">
+            <span>Email</span>
+            <strong th:text="${student.email}">student@example.com</strong>
+        </article>
+        <article class="stat-card">
+            <span>Phone</span>
+            <strong th:text="${student.phoneNumber}">1234567890</strong>
+        </article>
+        <article class="stat-card">
+            <span>Overall Grade</span>
+            <strong th:text="${report.grade}">A</strong>
+        </article>
+        <article class="stat-card">
+            <span>Overall Percentage</span>
+            <strong th:text="${report.overallPercentage + '%'}">0%</strong>
+        </article>
+    </section>
+
+    <section class="panel">
+        <div class="detail-grid">
+            <div>
+                <p class="detail-label">Date of Birth</p>
+                <p th:text="${student.dateOfBirth}">2000-01-01</p>
+            </div>
+            <div>
+                <p class="detail-label">Address</p>
+                <p th:text="${student.address}">Address</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="panel">
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">Marks Ledger</p>
+                <h2>Assessment Records</h2>
+            </div>
+            <div class="actions">
+                <a class="button secondary" th:href="@{|/students/${student.id}/report|}">View Report</a>
+                <a class="button secondary" th:href="@{|/students/${student.id}/report/download|}">Download CSV</a>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Subject</th>
+                    <th>Assessment</th>
+                    <th>Marks</th>
+                    <th>Max</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${#lists.isEmpty(marks)}">
+                    <td colspan="6">No marks entered yet.</td>
+                </tr>
+                <tr th:each="mark : ${marks}">
+                    <td th:text="${mark.subjectName}">Math</td>
+                    <td th:text="${mark.assessmentName}">Midterm</td>
+                    <td th:text="${mark.marksObtained}">90</td>
+                    <td th:text="${mark.maxMarks}">100</td>
+                    <td th:text="${mark.examDate}">2026-04-01</td>
+                    <td class="inline-actions">
+                        <a class="text-link" th:href="@{|/students/${student.id}/marks/${mark.id}/edit|}">Edit</a>
+                        <form method="post" th:action="@{|/students/${student.id}/marks/${mark.id}/delete|}" onsubmit="return confirm('Delete this marks entry?');">
+                            <button class="text-link danger" type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+</body>
+</html>
+

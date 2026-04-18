@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${report.student.fullName + ' Report | Student Management System'}">Student Report</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="page">
+    <header class="page-header">
+        <div>
+            <p class="eyebrow">Student Report</p>
+            <h1 th:text="${report.student.fullName}">Student Name</h1>
+            <p class="subtle" th:text="${report.student.registrationNumber + ' • ' + report.student.department}">REG001</p>
+        </div>
+        <div class="actions">
+            <a class="button secondary" th:href="@{|/students/${report.student.id}|}">Student Profile</a>
+            <a class="button primary" th:href="@{|/students/${report.student.id}/report/download|}">Download CSV</a>
+        </div>
+    </header>
+
+    <section class="stats-grid">
+        <article class="stat-card">
+            <span>Total Obtained</span>
+            <strong th:text="${report.totalObtained}">0</strong>
+        </article>
+        <article class="stat-card">
+            <span>Total Maximum</span>
+            <strong th:text="${report.totalMaximum}">0</strong>
+        </article>
+        <article class="stat-card">
+            <span>Overall Percentage</span>
+            <strong th:text="${report.overallPercentage + '%'}">0%</strong>
+        </article>
+        <article class="stat-card">
+            <span>Grade</span>
+            <strong th:text="${report.grade}">A</strong>
+        </article>
+    </section>
+
+    <section class="panel">
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Subject</th>
+                    <th>Assessment</th>
+                    <th>Marks Obtained</th>
+                    <th>Max Marks</th>
+                    <th>Percentage</th>
+                    <th>Exam Date</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${#lists.isEmpty(report.markRows)}">
+                    <td colspan="6">No marks available to generate a report.</td>
+                </tr>
+                <tr th:each="row : ${report.markRows}">
+                    <td th:text="${row.subjectName}">Math</td>
+                    <td th:text="${row.assessmentName}">Midterm</td>
+                    <td th:text="${row.marksObtained}">90</td>
+                    <td th:text="${row.maxMarks}">100</td>
+                    <td th:text="${row.percentage + '%'}">90%</td>
+                    <td th:text="${row.examDate}">2026-04-01</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+</body>
+</html>
+
